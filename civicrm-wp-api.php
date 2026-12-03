@@ -50,6 +50,8 @@ class Civicrm_WP_API {
     require_once __DIR__ . '/includes/dao/learndash/class-dao-learndash-quiztoplist.php';
     require_once __DIR__ . '/includes/dao/learndash/class-dao-learndash-useractivity.php';
     require_once __DIR__ . '/includes/dao/learndash/class-dao-learndash-useractivitymeta.php';
+	
+	do_action('civicrm_wp_api_load_dependencies');
   }
 
   public function loadEntities() {
@@ -88,6 +90,11 @@ class Civicrm_WP_API {
       $this->entities['LearndashUserActivity'] = require('entities/learndash/useractivity.php');
       $this->entities['LearndashUserActivityMeta'] = require('entities/learndash/useractivitymeta.php');
     }
+	
+	$this->entities = apply_filters(
+		'civicrm_wp_api_entities',
+		$this->entities
+	);
   }
 
   public function register_civi_events() {
